@@ -46,28 +46,28 @@ valor de corte (solo función).
 | Umbral                                 | Valor               | Criterio o efecto                       | Decide un veredicto            |
 | -------------------------------------- | ------------------- | --------------------------------------- | ------------------------------ |
 | Pesos de las subcaracterísticas        | 30 / 24 / 24 / 22 % | Puntaje global                          | Sí                             |
-| Agregación de los puntos dentro de cada subcaracterística | Promedio simple (`point_weights` vacío) | Peso efectivo de cada punto en el puntaje global (de 3,4 % a 18,4 % con los 11 puntos puntuados; de 4,0 % a 19,0 % cuando Jerarquías no aplica) | Sí |
+| Agregación de los puntos dentro de cada subcaracterística | Promedio ponderado con los pesos de la consulta a expertos (`point_weights`, de 0,78 a 1,33) | Peso efectivo de cada punto en el puntaje global (de 2,9 % a 16,7 % con los 11 puntos puntuados; sin los pesos sería de 3,4 % a 18,4 %) | Sí |
 | Asignación de los puntos a las subcaracterísticas (Tabla 24) | 16 conexiones; 3 siguen a ISO/IEC 25023 (acoplamiento y complejidad ciclomática → modularidad, MMo-1-G y MMo-2-S; observabilidad → analizabilidad, MAn-1-G) y 13 son decisión propia | Puntaje de cada subcaracterística y peso efectivo de cada punto | Sí |
 | Fracción mínima para _Parcial_         | 0,5                 | Nivel de todos los puntos               | Sí                             |
 | Peso de los criterios dentro de un punto | Todos iguales; el mínimo real para _Parcial_ va de 50 % a 67 % según cuántos criterios tenga el punto | Nivel de todos los puntos salvo Capas | Sí |
-| Criterios con veto                     | Contratos C1 (existe un contrato) y Pruebas C2 (existen pruebas y pasan) | Nivel de Contratos y de Pruebas | Sí (en Contratos es redundante: sin contrato tampoco se cumplen C2–C4) |
+| Criterios con veto                     | Contratos C1 (existe un contrato) y Pruebas C2 (existen pruebas); que las pruebas pasen es Pruebas C5, sin veto, según la consulta a expertos | Nivel de Contratos y de Pruebas | Sí (en Contratos es redundante: sin contrato tampoco se cumplen C2–C4) |
 | Puntaje por nivel                      | 1 / 0,5 / 0         | Puntaje de todas las subcaracterísticas | Sí                             |
 | Violaciones de capas para _Parcial_    | 5 %                 | Capas, C2                               | Sí                             |
 | Capas identificables mínimas           | 2                   | Capas, C1                               | Sí                             |
 | Funciones con fan-out excesivo         | 5 %                 | Cohesión, C1                            | Sí                             |
 | _Decoupling Level_ mínimo              | 60 %                | Cohesión, C2                            | Sí                             |
 | Fan-in del módulo dios                 | 8                   | Cohesión, C3                            | Solo con heurísticas aceptadas |
-| Dependencias con mayor desactualizado  | 20 %                | Tecnologías, C3                         | Sí                             |
+| Dependencias con mayor desactualizado  | 5 % (mediana de la consulta a expertos, sin consenso) | Tecnologías, C3 | Sí |
 | Vulnerabilidades altas o críticas      | 0                   | Tecnologías, C4                         | Sí                             |
 | _Propagation Cost_ máximo              | 20 %                | Acoplamiento, C3                        | Sí                             |
 | Dependencias no utilizadas             | 10 %                | Acoplamiento, C4                        | Sí                             |
 | Columnas con restricción declarada     | 50 %                | Modelo de datos, C3                     | Sí                             |
 | Filtros de consulta sin índice         | 0 %                 | Modelo de datos, C4                     | Sí                             |
-| Cobertura del contrato sobre rutas     | 90 %                | Contratos, C3                           | Sí                             |
-| Cobertura de línea                     | 70 %                | Pruebas, C3                             | Sí                             |
-| Cobertura de rama                      | 50 %                | Pruebas, C4                             | Sí                             |
-| Cortes del semáforo                    | 70 y 40             | Estado de la tabla de riesgo            | Sí                             |
-| Escalada por severidad Crítica         | Un punto Crítico pone en rojo su subcaracterística | Estado de la tabla de riesgo (por eso el corte de 40 solo actúa con criterios pendientes) | Sí |
+| Cobertura del contrato sobre rutas     | 100 % (mediana de la consulta a expertos) | Contratos, C3 | Sí |
+| Cobertura de línea                     | 80 % (mediana de la consulta a expertos) | Pruebas, C3 | Sí |
+| Cobertura de rama                      | 80 % (mediana de la consulta a expertos) | Pruebas, C4 | Sí |
+| Cortes del semáforo                    | 90 y 40 (el verde, según la consulta a expertos) | Estado de la tabla de riesgo | Sí |
+| Escalada por severidad Crítica         | Desactivada, porque la consulta a expertos no la respaldó (`risk_dashboard.escalation`); activada, un punto Crítico pone en rojo su subcaracterística | Estado de la tabla de riesgo | No, mientras esté desactivada |
 | Puntos de entrada adicionales de Knip  | 7 nombres y 2 patrones | Acoplamiento, C5, detección          | Sí, indirectamente             |
 | Inclusión de _devDependencies_         | falso               | Acoplamiento, C4, denominador           | Sí, indirectamente             |
 | Literal de red con respaldo de entorno | falso               | Configuración, C1, detección            | Sí, indirectamente             |

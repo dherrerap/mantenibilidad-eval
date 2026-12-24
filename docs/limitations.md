@@ -229,7 +229,7 @@ included. Use a virtual machine or a disposable container.
   ISO/IEC 25021, which is not part of this study.
 - **Line and branch coverage are not a testability measure.** ISO/IEC 25023 does carry a test coverage measure, RMa-4-S, but it sits
   under Reliability/Maturity, is external, and defines coverage as the capabilities, scenarios or functions actually performed against
-  those included in the test suites, not as line or branch coverage. The 70% and 50% cut-offs have no source. The genuine generic
+  those included in the test suites, not as line or branch coverage. The 80% cut-offs come from the expert consultation (PIA02, section 4.3.3), not from a standard. The genuine generic
   testability measure, MTe-1-G, is not implemented, so the subcharacteristic carrying the largest weight (30%) rests on a measure the
   standard places elsewhere.
 - **Two highly recommended measures of modifiability are missing.** MMd-1-G and MMd-2-G are the only Generic measures of modifiability
