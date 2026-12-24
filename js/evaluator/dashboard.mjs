@@ -7,6 +7,10 @@ import { RUBRIC } from "./common.mjs";
 const LEVEL_STATE = { Meets: "green", Partial: "yellow", Fails: "red" };
 export const LIGHT = { green: "🟢", yellow: "🟡", red: "🔴", undecided: "⚪", not_evaluable: "▨", not_applicable: "⊘", unrelated: "·" };
 
+/** Whether a point with severity Critical forces red (`risk_dashboard.escalation`; off since the expert consultation, on when absent). */
+export const escalationOn = () => get(RUBRIC.risk_dashboard, "escalation", true) === true;
+export const escalationNote = (md) => (escalationOn() ? (md ? "A high-severity finding forces red (marked ↑)." : "A high-severity finding forces red (↑).") : "Escalation is off: the semaphore follows the score alone.");
+
 export function semaphoreState(score) {
   const T = RUBRIC.risk_dashboard.semaphore;
   return score >= T.green_min ? "green" : score >= T.yellow_min ? "yellow" : "red";
@@ -45,7 +49,7 @@ export function riskDashboard(points, prof, m) {
       else if (p.applicable === false) [state, esc] = ["not_applicable", false];  // nothing to evaluate: not "Meets"
       else {
         state = get(LEVEL_STATE, p.level, "undecided");
-        esc = p.severity === "Critical" && state !== "red";  // a Critical finding forces red
+        esc = escalationOn() && p.severity === "Critical" && state !== "red";  // a Critical finding forces red, when escalation is on
         if (esc) state = "red";
       }
       cells.push({ point: p.id, subcharacteristic: s, state, escalated: esc });
@@ -55,7 +59,7 @@ export function riskDashboard(points, prof, m) {
   for (const [s, v] of Object.entries(prof.subcharacteristics)) {
     const high = points.filter((p) => p.subcharacteristics.includes(s) && p.severity === "Critical").map((p) => p.id);
     const state = v.min === null ? "not_evaluable" : semaphoreState(num(v.min));  // worst case of the range
-    const esc = high.length > 0 && state !== "red" && state !== "not_evaluable";
+    const esc = escalationOn() && high.length > 0 && state !== "red" && state !== "not_evaluable";
     semaphore[s] = { min: v.min, max: v.max, state: esc ? "red" : state, escalated: esc, high_severity_points: high,
       range_crosses_cutoff: v.min !== null && semaphoreState(num(v.min)) !== semaphoreState(num(v.max)) };
   }
@@ -70,7 +74,7 @@ export function dashboardMarkdown(d, points) {
   const subs = Object.keys(d.semaphore), T = d.thresholds;
   const L = ["## Risk dashboard", "",
     `🟢 ≥ ${gfmt(T.green_min)} · 🟡 ≥ ${gfmt(T.yellow_min)} · 🔴 below (weighted subcharacteristic score, worst case of the range). ` +
-    "Heat map: 🟢 Meets · 🟡 Partial · 🔴 Fails · ⚪ undecided · ▨ not evaluable · · not related. A high-severity finding forces red (marked ↑).", "",
+    "Heat map: 🟢 Meets · 🟡 Partial · 🔴 Fails · ⚪ undecided · ▨ not evaluable · · not related. " + escalationNote(true), "",
     "### Semaphore per subcharacteristic", "", "| Subcharacteristic | Score | | Note |", "|---|---|---|---|"];
   for (const [s, v] of Object.entries(d.semaphore)) {
     const note = v.escalated ? "forced red by high severity: " + v.high_severity_points.join(", ") : v.state === "not_evaluable" ? "not evaluable" : v.range_crosses_cutoff ? "range crosses a cut-off" : "";
@@ -132,7 +136,7 @@ export function dashboardHtml(d, points, title) {
   const T = d.thresholds;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
     `<title>${esc(title)}</title><style>${HTML_STYLE}</style></head><body><h1>${esc(title)}</h1>` +
-    `<p>Semaphore: green ≥ ${gfmt(T.green_min)}, yellow ≥ ${gfmt(T.yellow_min)}, red below (worst case of the score range). A high-severity finding forces red (↑).</p>` +
+    `<p>Semaphore: green ≥ ${gfmt(T.green_min)}, yellow ≥ ${gfmt(T.yellow_min)}, red below (worst case of the score range). ${escalationNote(false)}</p>` +
     `<div class="cards">${cards}</div><table><tr><th>Decision point</th>${head}</tr>${rows}</table>` +
     (ne ? `<h2>Not evaluable</h2><ul>${ne}</ul>` : "") + (af ? `<h2>Findings from missing artifacts</h2><ul>${af}</ul>` : "") +
     (hs ? `<h2>Module hotspots</h2>${hs}` : "") + "</body></html>\n";
