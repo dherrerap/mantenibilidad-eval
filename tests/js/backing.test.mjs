@@ -22,9 +22,11 @@ test("the vetoes live in the rubric and decide the level", async () => {
   assert.deepEqual(mustCriteria("contracts"), ["C1"]);
   assert.deepEqual(mustCriteria("tests"), ["C2"]);
   assert.deepEqual(mustCriteria("_comment"), []);
-  const testsFail = { C1: { ok: true }, C2: { ok: false }, C3: { ok: true }, C4: { ok: true } };  // tests exist but fail; the rest is met
-  assert.equal(levelFrom(testsFail, mustCriteria("tests"))[0], "Fails");
-  assert.equal(levelFrom(testsFail)[0], "Partial");
+  const noTests = { C1: { ok: true }, C2: { ok: false }, C3: { ok: true }, C4: { ok: true }, C5: { ok: true } };  // no tests; the rest is met
+  assert.equal(levelFrom(noTests, mustCriteria("tests"))[0], "Fails");
+  assert.equal(levelFrom(noTests)[0], "Partial");
+  const testsFail = { C1: { ok: true }, C2: { ok: true }, C3: { ok: true }, C4: { ok: true }, C5: { ok: false } };  // tests exist but fail
+  assert.equal(levelFrom(testsFail, mustCriteria("tests"))[0], "Partial");  // the experts rated failing tests as partial (PIA02, 4.3.4)
 });
 
 test("a must_criteria map that would drop a veto is rejected", async () => {
