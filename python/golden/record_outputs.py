@@ -30,6 +30,12 @@ import token_usage as tu  # noqa: E402
 OUT_FILES = ["scorecard.json", "profile.json", "artifacts.json", "risk_dashboard.json", "risk_dashboard.md", "risk_dashboard.html",
              "scorecard.csv", "traceability.csv", "supplementary.json", "profile.md", "manual.template.json"]
 MAX_PER_FN = 200
+FILE_POINT_WEIGHTS = copy.deepcopy(ev.RUBRIC.get("point_weights") or {})
+
+
+def rubric_patched():
+    """A test that changes the point weights patches the rubric in memory; the JavaScript replay reads rubric.json, so it is not a golden case."""
+    return (ev.RUBRIC.get("point_weights") or {}) != FILE_POINT_WEIGHTS
 
 
 def read_bytes_text(p):
@@ -52,6 +58,8 @@ class Recorder:
         self.calls, self.seen, self.count, self.depth, self.anon = [], set(), {}, 0, anonymize
 
     def keep(self, rec):
+        if rubric_patched():
+            return
         key = hashlib.sha256(json.dumps([rec["fn"], rec["args"]], sort_keys=True).encode()).hexdigest()
         if key in self.seen or self.count.get(rec["fn"], 0) >= MAX_PER_FN:
             return
