@@ -398,7 +398,7 @@ def write_report(res):
     L += ["", "A range (a–b) indicates pending criteria: the real value lies between both ends until the manual review is completed.", ""]
     L += ev.sensitivity_md(ev.sensitivity([(pf["meta"], pts) for _, pf, pts in runs]))
     L += ["## Risk dashboard", "",
-          "Semaphore per subcharacteristic (weighted score, worst case of the range; cut-offs in `rubric.json`). A high-severity finding forces red (↑). "
+          "Semaphore per subcharacteristic (weighted score, worst case of the range; cut-offs in `rubric.json`). " + ev.escalation_note(False) + " "
           "▨ = not evaluable for lack of evidence. Each application folder has `risk_dashboard.html` / `.md` with the full points × subcharacteristics heat map and the module hotspots.", "",
           "| Application | " + " | ".join(subs) + " |", "|---|" + "---|" * len(subs)]
     for d, pf, pts in runs:
