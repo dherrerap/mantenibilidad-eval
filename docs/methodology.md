@@ -41,7 +41,7 @@ so the mapping is editable):
 - **Complementary artifact missing** → a finding in `profile.json` / `profile.md`, ranked on the IEEE Std 1028 scale used for the
   points: *Marginal*, or *Critical* for the test suite (`"absence": "high_finding"` in the table). The confidence of each affected point
   drops: `high` (nothing missing), `medium` (one missing), `low` (two or more). A Critical finding also raises the point's severity to
-  *Critical*, whatever its level, and forces red in the dashboard.
+  *Critical*, whatever its level, and forces red in the dashboard when escalation is on (`risk_dashboard.escalation`, off since the expert consultation).
 - **Optional artifacts** never produce findings.
 - Detection is by file patterns and parsed evidence (e.g. the test suite is "present" if test cases are found; the logging configuration
   if a logger or metrics library is declared). The result is saved in `artifacts.json` and in the "Input artifacts" section of `profile.md`.
@@ -50,9 +50,9 @@ so the mapping is editable):
 
 | Level | Content | Rule |
 |---|---|---|
-| Semaphore per subcharacteristic | 4 indicators | Green / yellow / red according to the profile's weighted score. The cut-offs are configurable like the weights (`risk_dashboard.semaphore` in `rubric.json`: green ≥ 70, yellow ≥ 40 by default). With a score range, the worst case (minimum) decides. |
+| Semaphore per subcharacteristic | 4 indicators | Green / yellow / red according to the profile's weighted score. The cut-offs are configurable like the weights (`risk_dashboard.semaphore` in `rubric.json`: green ≥ 90, yellow ≥ 40; green was 70 until the expert consultation). With a score range, the worst case (minimum) decides. |
 | Heat map points × subcharacteristics | 11 × 4, only cells related in Table 24 | Meets = green, Partial = yellow, Fails = red (Table 26). Unrelated cells are gray. |
-| Escalation | All cells | A high-severity finding forces red even if the average is acceptable. Escalated cells are marked ↑. |
+| Escalation | All cells | Off by default (`risk_dashboard.escalation = false`): the semaphore follows the score alone. When on, a high-severity finding forces red even if the average is acceptable, and escalated cells are marked ↑. |
 | Not evaluable | Points without evidence | Gray with a hatch pattern and the label "not evaluable", distinct from "Meets". |
 | Module hotspots (optional) | Automatable indicators only | The N worst files by complexity, layer violations and cyclic dependencies (`risk_dashboard.hotspots_top_n`, default 5). |
 
@@ -73,11 +73,12 @@ For a point with *n* criteria:
 - **Partial**: at least half are met (`partial_min_fraction = 0.5`).
 - **Fails**: fewer than half are met.
 - A failing **mandatory** criterion forces "Fails": `contracts.C1` (machine-readable contract) and `tests.C2`
-  (tests exist and pass), listed in `must_criteria` in `rubric.json`.
+  (tests exist), listed in `must_criteria` in `rubric.json`. Passing tests is a separate criterion, `tests.C5`, without veto: four of
+  the five experts of the consultation rated failing tests as partial, so an app whose tests fail can still be Partial.
 
 Every criterion of a point weighs the same, and the points have different numbers of criteria, so the minimum that yields Partial is
-2 of 3 (67%) for cyclomatic complexity, hierarchies and configuration, 2 of 4 (50%) for cohesion, technologies, contracts, observability
-and tests, 3 of 5 (60%) for coupling and 3 of 6 (50%) for data model. Layers is the exception: its level comes from percentage
+2 of 3 (67%) for cyclomatic complexity, hierarchies and configuration, 2 of 4 (50%) for cohesion, technologies, contracts and
+observability, 3 of 5 (60%) for coupling and tests (2 of 4 when C4 is left out) and 3 of 6 (50%) for data model. Layers is the exception: its level comes from percentage
 thresholds (see below). Both rules, and the vetoes, are decisions of the framework (`backing.partial_min_fraction` and
 `backing.must_criteria`).
 
@@ -92,22 +93,22 @@ The severity of each point uses the anomaly ranking scale of **IEEE Std 1028-200
 Fails → *Critical*. The scale is the standard's, but the standard ranks anomalies by the consequences of the failure they would cause and
 says nothing about levels, so this correspondence is a decision of the framework (`backing.level_severity`). The fourth rank, *Catastrophic*, is not used: 6.8.3(a) reserves it for anomalies whose consequences are loss of
 life, failure of mission or very large economic or social loss and for which mitigation is not possible. *Critical* is the top rank in
-use and is what forces red in the dashboard; that escalation is also a decision of the framework (`backing.risk_dashboard.escalation`).
-Because of it, the yellow/red cut-off of 40 only acts on score ranges with pending criteria: a subcharacteristic below 40 needs at least
-one decided Fails, which already forces red.
+use. It used to force red in the dashboard; the experts did not back that escalation (a tie on three Meets and one Fails), so it is off
+(`backing.risk_dashboard.escalation`) and the semaphore follows the score alone. With escalation off, the yellow/red cut-off of 40 acts
+on every score.
 
 ## Scores
 
 - Each level is worth: Meets = 1, Partial = 0.5, Fails = 0.
 - A subcharacteristic's score is the mean of the evaluable points that feed it, weighted by `point_weights` in `rubric.json`,
-  times 100. A point with no weight there weighs 1, so with no weights set (the default) it is the plain average. Each point then has
-  an implicit weight in the overall score, the subcharacteristic weight divided by the number of points that feed it, summed over the
-  subcharacteristics it feeds: from 3.4% (layers, hierarchies, coupling) to 18.4% (contracts) with the default rubric and every point
-  scored. A point that is not evaluable or not applicable leaves its share to the scored points of the same subcharacteristics: in
-  the usual app without an inheritance hierarchy, Hierarchies is not applicable and the range is 4.0% (layers, coupling) to 19.0%
-  (contracts). The `impact` of the risk list uses that same denominator, so the impacts of a run always add up to 100. That distribution follows from how many
-  points feed each subcharacteristic, not from a judgment of their importance; `point_weights` exists to replace it with the ratings
-  of the expert consultation (see `backing.point_weights`). The evaluator refuses a rubric whose `point_weights` names a point that
+  times 100. The weights are the experts' ratings of question 1 of the consultation (each expert's 1–5 ratings divided by that
+  expert's mean, averaged): observability 1.33, cohesion 1.07, cyclomatic complexity and coupling 1.06, technologies 1.05, hierarchies
+  1.01, data model 1.00, configuration 0.93, tests 0.90, layers 0.82, contracts 0.78 (see `backing.point_weights`). A point with no
+  weight there weighs 1. Each point then has an implicit weight in the overall score, the subcharacteristic weight times its share of
+  the weights of the points that feed it, summed over the subcharacteristics it feeds: from 2.9% (layers) to 16.7% (contracts) with
+  every point scored; without the weights it would be 3.4% (layers, hierarchies, coupling) to 18.4% (contracts). A point that is not
+  evaluable or not applicable leaves its share to the scored points of the same subcharacteristics. The `impact` of the risk list uses
+  that same denominator, so the impacts of a run always add up to 100. The evaluator refuses a rubric whose `point_weights` names a point that
   does not exist or gives a weight that is not a positive number, and one whose `must_criteria` is missing, names a point that does
   not exist or lists something other than criterion ids.
 - The overall score is the weighted sum: Testability 30%, Analyzability 24%, Modularity 24%, Modifiability 22%.
@@ -145,12 +146,12 @@ or completes) or **manual**.
 | **Cyclomatic complexity** | Modularity, Modifiability | C1 X ≥ 0.95 · C2 X ≥ 0.98, where X = 1 − (functions with CC > 20)/(total) · C3 ≤ 10% duplicated lines (CWE-1041). | auto |
 | **Cohesion** | Modularity, Modifiability | C1 ≤ 5% of functions with fan-out > 5 · C2 DL (DV8) ≥ 60% · C3 checklist with no findings ("god" module, mixed responsibilities, fragmentation; not met when a module both defines routes and queries the database, or a frontend component exceeds 200 LOC) · C4 0 production files over 1000 LOC (CWE-1080). | mixed |
 | **Hierarchies** | Modularity | C1 inheritance depth ≤ 7 · C2 ≤ 10 direct children · C3 0 Unhealthy Inheritance patterns. **Not applicable** when no class of the app extends another class of the app (see *Levels*). | auto |
-| **Technologies** | Analyzability, Modifiability | C1 no deprecated packages · C2 runtime, framework and PostgreSQL supported (endoflife.date; table in `rubric.json`) · C3 ≤ 20% of direct dependencies with an outdated major version · C4 0 high or critical vulnerabilities (OSV). On the resolved versions and as of the reference date `--as-of`; dependency age in libyears is informational. Queries the npm registry and OSV. | auto with network |
+| **Technologies** | Analyzability, Modifiability | C1 no deprecated packages · C2 runtime, framework and PostgreSQL supported (endoflife.date; table in `rubric.json`) · C3 ≤ 5% of direct dependencies with an outdated major version · C4 0 high or critical vulnerabilities (OSV). On the resolved versions and as of the reference date `--as-of`; dependency age in libyears is informational. Queries the npm registry and OSV. | auto with network |
 | **Coupling** | Modularity | C1 0 cycles · C2 X (MMo-1-G) ≥ 0.90 · C3 Propagation Cost (DV8) ≤ 20% · C4 ≤ 10% unused dependencies (Knip) · C5 0 production files unreachable from every entry point (Knip, CWE-561). | auto |
 | **Data model** | Modularity, Analyzability | C1 every table has a primary key and every relation is a declared foreign key · C2 normalization consistent with access (≤ 3NF) · C3 integrity constraints declared in the schema · C4 indexes on foreign keys and on the fields the code filters by · C5 no unjustified redundancy or inconsistent types · C6 the declared ER model matches the implemented schema. | mixed: C1, C3, C4, C6 automatic; C2 a suggestion; C5 not met when column types are inconsistent, a suggestion otherwise |
-| **Contracts** | Modularity, Testability | C1 machine-readable contract (OpenAPI…) · C2 0 Spectral errors · C3 contract covers ≥ 90% of routes · C4 input validation consistent with the contract. Informational: runtime conformance of the responses to the contract (Prism, during the acceptance gate). | mixed |
+| **Contracts** | Modularity, Testability | C1 machine-readable contract (OpenAPI…) · C2 0 Spectral errors · C3 contract covers 100% of routes · C4 input validation consistent with the contract. Informational: runtime conformance of the responses to the contract (Prism, during the acceptance gate). | mixed |
 | **Observability** | Analyzability | C1 ≥ 80% of critical events logged (approximated with `catch` blocks that log or delegate to a handler that logs, plus authentication and write functions that log or are covered by a request logger) · C2 structured logger and no `console.*` · C3 centralized error handling · C4 health check, metrics or traces (a parameterless route whose last segment is `health`, `ready`, `live`, `ping`, `status`, `metrics`…, so that `PATCH /orders/:id/status` does not count). | mixed |
-| **Tests** | Testability | C1 0 CWE-478/484/1075 violations · C2 tests exist and pass · C3 line coverage ≥ 70% · C4 branch coverage ≥ 50% (not applicable, and left out, when the coverage report has no branches). Informational, with `--mutation`: mutation score (StrykerJS). | auto (requires running the tests) |
+| **Tests** | Testability | C1 0 CWE-478/484/1075 violations · C2 tests exist (veto) · C3 line coverage ≥ 80% · C4 branch coverage ≥ 80% (not applicable, and left out, when the coverage report has no branches) · C5 tests pass. Informational, with `--mutation`: mutation score (StrykerJS). | auto (requires running the tests) |
 | **Configuration** | Modifiability | C1 0 network literals (URL, IP, port) · C2 no duplicated literals per S1192 · C3 external configuration (`.env.example` or configuration module). | auto |
 
 ### Notes per point

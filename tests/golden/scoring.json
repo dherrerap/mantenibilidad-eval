@@ -103,15 +103,22 @@
 },
 "C2": {
 "ok": true,
-"desc": "Tests exist and pass",
+"desc": "Tests exist",
 "value": "3 cases in 1 files",
 "source": "auto",
 "suggested": null
 },
 "C3": {
 "ok": true,
-"desc": "Line coverage ≥ 70%",
+"desc": "Line coverage ≥ 80%",
 "value": 80.0,
+"source": "auto",
+"suggested": null
+},
+"C5": {
+"ok": true,
+"desc": "Tests pass",
+"value": "3 cases in 1 files",
 "source": "auto",
 "suggested": null
 }
@@ -147,15 +154,22 @@ null
 },
 "C2": {
 "ok": true,
-"desc": "Tests exist and pass",
+"desc": "Tests exist",
 "value": "3 cases in 1 files",
 "source": "auto",
 "suggested": null
 },
 "C3": {
 "ok": true,
-"desc": "Line coverage ≥ 70%",
+"desc": "Line coverage ≥ 80%",
 "value": 80.0,
+"source": "auto",
+"suggested": null
+},
+"C5": {
+"ok": true,
+"desc": "Tests pass",
+"value": "3 cases in 1 files",
 "source": "auto",
 "suggested": null
 }
@@ -14910,8 +14924,8 @@ null
 "args": [
 {
 "app": "<app>",
-"date": "2026-11-23T22:43:14",
-"as_of": "2026-11-23",
+"date": "2026-12-23T18:37:38",
+"as_of": "2026-12-23",
 "ast": {
 "root": "<app>",
 "files": [
@@ -15983,7 +15997,7 @@ null
 "packages": [],
 "direct": 0,
 "unused_dev_incl": false,
-"as_of": "2026-11-23",
+"as_of": "2026-12-23",
 "npm": {
 "ok": false,
 "items": []
@@ -15991,7 +16005,7 @@ null
 "vulnerabilities": {
 "ok": false,
 "source": "OSV",
-"as_of": "2026-11-23"
+"as_of": "2026-12-23"
 }
 },
 "contract": {
@@ -16978,31 +16992,39 @@ null
 },
 "C2": {
 "ok": false,
-"desc": "Tests exist and pass",
+"desc": "Tests exist",
 "value": "0 cases in 0 files",
 "source": "auto",
 "suggested": null
 },
 "C3": {
 "ok": false,
-"desc": "Line coverage ≥ 70%",
+"desc": "Line coverage ≥ 80%",
 "value": null,
 "source": "auto",
 "suggested": null
 },
 "C4": {
 "ok": false,
-"desc": "Branch coverage ≥ 50%",
+"desc": "Branch coverage ≥ 80%",
 "value": null,
+"source": "auto",
+"suggested": null
+},
+"C5": {
+"ok": false,
+"desc": "Tests pass",
+"value": "no tests",
 "source": "auto",
 "suggested": null
 }
 },
 "evidence": [],
 "weaknesses": [
-"C2: Tests exist and pass → 0 cases in 0 files",
-"C3: Line coverage ≥ 70% → None",
-"C4: Branch coverage ≥ 50% → None"
+"C2: Tests exist → 0 cases in 0 files",
+"C3: Line coverage ≥ 80% → None",
+"C4: Branch coverage ≥ 80% → None",
+"C5: Tests pass → no tests"
 ],
 "declared_in_readme": false,
 "declarative_gap": null,
@@ -17099,7 +17121,7 @@ null
 ],
 "evaluable_points": 2,
 "min": 0.0,
-"max": 25.0
+"max": 21.5
 },
 "Modularity": {
 "weight": 0.24,
@@ -17113,8 +17135,8 @@ null
 "contracts"
 ],
 "evaluable_points": 5,
-"min": 30.0,
-"max": 70.0
+"min": 33.7,
+"max": 72.9
 },
 "Modifiability": {
 "weight": 0.22,
@@ -17125,12 +17147,12 @@ null
 "configuration"
 ],
 "evaluable_points": 3,
-"min": 66.7,
-"max": 83.3
+"min": 67.3,
+"max": 84.8
 }
 },
-"maintainability_min": 21.9,
-"maintainability_max": 41.1,
+"maintainability_min": 22.9,
+"maintainability_max": 41.3,
 "complete": false,
 "not_evaluable": [
 "technologies",
@@ -18119,31 +18141,39 @@ null
 },
 "C2": {
 "ok": false,
-"desc": "Tests exist and pass",
+"desc": "Tests exist",
 "value": "0 cases in 0 files",
 "source": "auto",
 "suggested": null
 },
 "C3": {
 "ok": false,
-"desc": "Line coverage ≥ 70%",
+"desc": "Line coverage ≥ 80%",
 "value": null,
 "source": "auto",
 "suggested": null
 },
 "C4": {
 "ok": false,
-"desc": "Branch coverage ≥ 50%",
+"desc": "Branch coverage ≥ 80%",
 "value": null,
+"source": "auto",
+"suggested": null
+},
+"C5": {
+"ok": false,
+"desc": "Tests pass",
+"value": "no tests",
 "source": "auto",
 "suggested": null
 }
 },
 "evidence": [],
 "weaknesses": [
-"C2: Tests exist and pass → 0 cases in 0 files",
-"C3: Line coverage ≥ 70% → None",
-"C4: Branch coverage ≥ 50% → None"
+"C2: Tests exist → 0 cases in 0 files",
+"C3: Line coverage ≥ 80% → None",
+"C4: Branch coverage ≥ 80% → None",
+"C5: Tests pass → no tests"
 ],
 "declared_in_readme": false,
 "declarative_gap": null,
@@ -18230,9 +18260,21 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 19.8,
-"at_stake_min": 19.8,
-"at_stake_max": 19.8
+"impact": 17.9,
+"at_stake_min": 17.9,
+"at_stake_max": 17.9
+},
+{
+"id": "tests",
+"name": "Test coverage and design",
+"light": "🔴",
+"level": "Fails",
+"level_min": "Fails",
+"level_max": "Fails",
+"pending": [],
+"impact": 16.1,
+"at_stake_min": 16.1,
+"at_stake_max": 16.1
 },
 {
 "id": "data_model",
@@ -18245,21 +18287,9 @@ null
 "C2",
 "C5"
 ],
-"impact": 16.8,
-"at_stake_min": 8.4,
-"at_stake_max": 16.8
-},
-{
-"id": "tests",
-"name": "Test coverage and design",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 15.0,
-"at_stake_min": 15.0,
-"at_stake_max": 15.0
+"impact": 15.4,
+"at_stake_min": 7.7,
+"at_stake_max": 15.4
 },
 {
 "id": "observability",
@@ -18269,9 +18299,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 12.0,
-"at_stake_min": 12.0,
-"at_stake_max": 12.0
+"impact": 13.7,
+"at_stake_min": 13.7,
+"at_stake_max": 13.7
 },
 {
 "id": "cohesion",
@@ -18284,9 +18314,9 @@ null
 "C2",
 "C3"
 ],
-"impact": 12.1,
+"impact": 13.1,
 "at_stake_min": 0.0,
-"at_stake_max": 6.1
+"at_stake_max": 6.6
 },
 {
 "id": "layers",
@@ -18298,9 +18328,9 @@ null
 "pending": [
 "C2"
 ],
-"impact": 4.8,
+"impact": 4.2,
 "at_stake_min": 0.0,
-"at_stake_max": 4.8
+"at_stake_max": 4.2
 },
 {
 "id": "configuration",
@@ -18310,9 +18340,9 @@ null
 "level_min": "Partial",
 "level_max": "Partial",
 "pending": [],
-"impact": 7.3,
-"at_stake_min": 3.7,
-"at_stake_max": 3.7
+"impact": 6.7,
+"at_stake_min": 3.3,
+"at_stake_max": 3.3
 },
 {
 "id": "cyclomatic",
@@ -18322,7 +18352,7 @@ null
 "level_min": "Meets",
 "level_max": "Meets",
 "pending": [],
-"impact": 12.1,
+"impact": 13.0,
 "at_stake_min": 0.0,
 "at_stake_max": 0.0
 }
@@ -18335,8 +18365,8 @@ null
 "args": [
 {
 "app": "<app>",
-"date": "2026-11-23T22:43:14",
-"as_of": "2026-11-23",
+"date": "2026-12-23T18:37:38",
+"as_of": "2026-12-23",
 "ast": {
 "root": "<app>",
 "files": [
@@ -19408,7 +19438,7 @@ null
 "packages": [],
 "direct": 0,
 "unused_dev_incl": false,
-"as_of": "2026-11-23",
+"as_of": "2026-12-23",
 "npm": {
 "ok": false,
 "items": []
@@ -19416,7 +19446,7 @@ null
 "vulnerabilities": {
 "ok": false,
 "source": "OSV",
-"as_of": "2026-11-23"
+"as_of": "2026-12-23"
 }
 },
 "contract": {
@@ -19869,8 +19899,8 @@ null
 "args": [
 {
 "app": "<app>",
-"date": "2026-11-23T22:43:18",
-"as_of": "2026-11-23",
+"date": "2026-12-23T18:37:41",
+"as_of": "2026-12-23",
 "ast": {
 "root": "<app>",
 "files": [
@@ -20942,7 +20972,7 @@ null
 "packages": [],
 "direct": 0,
 "unused_dev_incl": false,
-"as_of": "2026-11-23",
+"as_of": "2026-12-23",
 "npm": {
 "ok": false,
 "items": []
@@ -20950,7 +20980,7 @@ null
 "vulnerabilities": {
 "ok": false,
 "source": "OSV",
-"as_of": "2026-11-23"
+"as_of": "2026-12-23"
 }
 },
 "contract": {
@@ -21937,31 +21967,39 @@ null
 },
 "C2": {
 "ok": false,
-"desc": "Tests exist and pass",
+"desc": "Tests exist",
 "value": "0 cases in 0 files",
 "source": "auto",
 "suggested": null
 },
 "C3": {
 "ok": false,
-"desc": "Line coverage ≥ 70%",
+"desc": "Line coverage ≥ 80%",
 "value": null,
 "source": "auto",
 "suggested": null
 },
 "C4": {
 "ok": false,
-"desc": "Branch coverage ≥ 50%",
+"desc": "Branch coverage ≥ 80%",
 "value": null,
+"source": "auto",
+"suggested": null
+},
+"C5": {
+"ok": false,
+"desc": "Tests pass",
+"value": "no tests",
 "source": "auto",
 "suggested": null
 }
 },
 "evidence": [],
 "weaknesses": [
-"C2: Tests exist and pass → 0 cases in 0 files",
-"C3: Line coverage ≥ 70% → None",
-"C4: Branch coverage ≥ 50% → None"
+"C2: Tests exist → 0 cases in 0 files",
+"C3: Line coverage ≥ 80% → None",
+"C4: Branch coverage ≥ 80% → None",
+"C5: Tests pass → no tests"
 ],
 "declared_in_readme": false,
 "declarative_gap": null,
@@ -22058,7 +22096,7 @@ null
 ],
 "evaluable_points": 2,
 "min": 0.0,
-"max": 25.0
+"max": 21.5
 },
 "Modularity": {
 "weight": 0.24,
@@ -22072,8 +22110,8 @@ null
 "contracts"
 ],
 "evaluable_points": 5,
-"min": 30.0,
-"max": 70.0
+"min": 33.7,
+"max": 72.9
 },
 "Modifiability": {
 "weight": 0.22,
@@ -22084,12 +22122,12 @@ null
 "configuration"
 ],
 "evaluable_points": 3,
-"min": 66.7,
-"max": 83.3
+"min": 67.3,
+"max": 84.8
 }
 },
-"maintainability_min": 21.9,
-"maintainability_max": 41.1,
+"maintainability_min": 22.9,
+"maintainability_max": 41.3,
 "complete": false,
 "not_evaluable": [
 "technologies",
@@ -22393,8 +22431,8 @@ null
 "args": [
 {
 "app": "<app>",
-"date": "2026-11-23T22:43:18",
-"as_of": "2026-11-23",
+"date": "2026-12-23T18:37:41",
+"as_of": "2026-12-23",
 "ast": {
 "root": "<app>",
 "files": [
@@ -23466,7 +23504,7 @@ null
 "packages": [],
 "direct": 0,
 "unused_dev_incl": false,
-"as_of": "2026-11-23",
+"as_of": "2026-12-23",
 "npm": {
 "ok": false,
 "items": []
@@ -23474,7 +23512,7 @@ null
 "vulnerabilities": {
 "ok": false,
 "source": "OSV",
-"as_of": "2026-11-23"
+"as_of": "2026-12-23"
 }
 },
 "contract": {
@@ -30558,9 +30596,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 19.0,
-"at_stake_min": 19.0,
-"at_stake_max": 19.0
+"impact": 17.2,
+"at_stake_min": 17.2,
+"at_stake_max": 17.2
 },
 {
 "id": "tests",
@@ -30570,9 +30608,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 15.0,
-"at_stake_min": 15.0,
-"at_stake_max": 15.0
+"impact": 16.1,
+"at_stake_min": 16.1,
+"at_stake_max": 16.1
 },
 {
 "id": "technologies",
@@ -30582,9 +30620,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 13.5,
-"at_stake_min": 13.5,
-"at_stake_max": 13.5
+"impact": 13.1,
+"at_stake_min": 13.1,
+"at_stake_max": 13.1
 },
 {
 "id": "data_model",
@@ -30594,9 +30632,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 12.0,
-"at_stake_min": 12.0,
-"at_stake_max": 12.0
+"impact": 11.2,
+"at_stake_min": 11.2,
+"at_stake_max": 11.2
 },
 {
 "id": "cohesion",
@@ -30606,9 +30644,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 9.5,
-"at_stake_min": 9.5,
-"at_stake_max": 9.5
+"impact": 10.2,
+"at_stake_min": 10.2,
+"at_stake_max": 10.2
 },
 {
 "id": "cyclomatic",
@@ -30618,9 +30656,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 9.5,
-"at_stake_min": 9.5,
-"at_stake_max": 9.5
+"impact": 10.1,
+"at_stake_min": 10.1,
+"at_stake_max": 10.1
 },
 {
 "id": "observability",
@@ -30630,9 +30668,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 8.0,
-"at_stake_min": 8.0,
-"at_stake_max": 8.0
+"impact": 9.4,
+"at_stake_min": 9.4,
+"at_stake_max": 9.4
 },
 {
 "id": "configuration",
@@ -30642,9 +30680,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 5.5,
-"at_stake_min": 5.5,
-"at_stake_max": 5.5
+"impact": 5.0,
+"at_stake_min": 5.0,
+"at_stake_max": 5.0
 },
 {
 "id": "coupling",
@@ -30654,9 +30692,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 4.0,
-"at_stake_min": 4.0,
-"at_stake_max": 4.0
+"impact": 4.4,
+"at_stake_min": 4.4,
+"at_stake_max": 4.4
 },
 {
 "id": "layers",
@@ -30666,9 +30704,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 4.0,
-"at_stake_min": 4.0,
-"at_stake_max": 4.0
+"impact": 3.4,
+"at_stake_min": 3.4,
+"at_stake_max": 3.4
 }
 ],
 "files": {},
@@ -30705,539 +30743,12 @@ null
 "design_text": null
 },
 {
-"fn": "evaluator.scoring.risk_summary",
-"args": [
-[
-{
-"id": "layers",
-"name": "Separation of responsibilities between layers",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "cyclomatic",
-"name": "Cyclomatic complexity",
-"subcharacteristics": [
-"Modularity",
-"Modifiability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "cohesion",
-"name": "Cohesion of modules with shared responsibility",
-"subcharacteristics": [
-"Modularity",
-"Modifiability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "hierarchies",
-"name": "Depth and breadth of inheritance or composition hierarchies",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "technologies",
-"name": "Technology/framework selection and obsolescence risk",
-"subcharacteristics": [
-"Analyzability",
-"Modifiability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "coupling",
-"name": "External coupling and volume of declared dependencies",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "data_model",
-"name": "Data model design",
-"subcharacteristics": [
-"Modularity",
-"Analyzability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "contracts",
-"name": "Definition of communication contracts between components",
-"subcharacteristics": [
-"Modularity",
-"Testability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "observability",
-"name": "Presence and consistency of observability mechanisms",
-"subcharacteristics": [
-"Analyzability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "tests",
-"name": "Test coverage and design",
-"subcharacteristics": [
-"Testability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "configuration",
-"name": "Separation of configuration and code",
-"subcharacteristics": [
-"Modifiability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-}
-]
-],
-"kwargs": {},
-"result": [
-{
-"id": "contracts",
-"name": "Definition of communication contracts between components",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 18.4,
-"at_stake_min": 18.4,
-"at_stake_max": 18.4
-},
-{
-"id": "tests",
-"name": "Test coverage and design",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 15.0,
-"at_stake_min": 15.0,
-"at_stake_max": 15.0
-},
-{
-"id": "technologies",
-"name": "Technology/framework selection and obsolescence risk",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 13.5,
-"at_stake_min": 13.5,
-"at_stake_max": 13.5
-},
-{
-"id": "data_model",
-"name": "Data model design",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 11.4,
-"at_stake_min": 11.4,
-"at_stake_max": 11.4
-},
-{
-"id": "cohesion",
-"name": "Cohesion of modules with shared responsibility",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 8.9,
-"at_stake_min": 8.9,
-"at_stake_max": 8.9
-},
-{
-"id": "cyclomatic",
-"name": "Cyclomatic complexity",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 8.9,
-"at_stake_min": 8.9,
-"at_stake_max": 8.9
-},
-{
-"id": "observability",
-"name": "Presence and consistency of observability mechanisms",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 8.0,
-"at_stake_min": 8.0,
-"at_stake_max": 8.0
-},
-{
-"id": "configuration",
-"name": "Separation of configuration and code",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 5.5,
-"at_stake_min": 5.5,
-"at_stake_max": 5.5
-},
-{
-"id": "coupling",
-"name": "External coupling and volume of declared dependencies",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 3.4,
-"at_stake_min": 3.4,
-"at_stake_max": 3.4
-},
-{
-"id": "hierarchies",
-"name": "Depth and breadth of inheritance or composition hierarchies",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 3.4,
-"at_stake_min": 3.4,
-"at_stake_max": 3.4
-},
-{
-"id": "layers",
-"name": "Separation of responsibilities between layers",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 3.4,
-"at_stake_min": 3.4,
-"at_stake_max": 3.4
-}
-],
-"files": {},
-"design_text": null
-},
-{
-"fn": "evaluator.scoring.profile",
-"args": [
-[
-{
-"id": "layers",
-"name": "Separation of responsibilities between layers",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "cyclomatic",
-"name": "Cyclomatic complexity",
-"subcharacteristics": [
-"Modularity",
-"Modifiability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "cohesion",
-"name": "Cohesion of modules with shared responsibility",
-"subcharacteristics": [
-"Modularity",
-"Modifiability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "hierarchies",
-"name": "Depth and breadth of inheritance or composition hierarchies",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "technologies",
-"name": "Technology/framework selection and obsolescence risk",
-"subcharacteristics": [
-"Analyzability",
-"Modifiability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "coupling",
-"name": "External coupling and volume of declared dependencies",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "data_model",
-"name": "Data model design",
-"subcharacteristics": [
-"Modularity",
-"Analyzability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "contracts",
-"name": "Definition of communication contracts between components",
-"subcharacteristics": [
-"Modularity",
-"Testability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "observability",
-"name": "Presence and consistency of observability mechanisms",
-"subcharacteristics": [
-"Analyzability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-},
-{
-"id": "tests",
-"name": "Test coverage and design",
-"subcharacteristics": [
-"Testability"
-],
-"complete": true,
-"level": "Meets",
-"level_min": "Meets",
-"level_max": "Meets",
-"pending_criteria": [],
-"score_min": 1,
-"score_max": 1
-},
-{
-"id": "configuration",
-"name": "Separation of configuration and code",
-"subcharacteristics": [
-"Modifiability"
-],
-"complete": true,
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending_criteria": [],
-"score_min": 0,
-"score_max": 0
-}
-]
-],
-"kwargs": {},
-"result": {
-"subcharacteristics": {
-"Testability": {
-"weight": 0.3,
-"points": [
-"contracts",
-"tests"
-],
-"evaluable_points": 2,
-"min": 50.0,
-"max": 50.0
-},
-"Analyzability": {
-"weight": 0.24,
-"points": [
-"technologies",
-"data_model",
-"observability"
-],
-"evaluable_points": 3,
-"min": 0.0,
-"max": 0.0
-},
-"Modularity": {
-"weight": 0.24,
-"points": [
-"layers",
-"cyclomatic",
-"cohesion",
-"hierarchies",
-"coupling",
-"data_model",
-"contracts"
-],
-"evaluable_points": 7,
-"min": 0.0,
-"max": 0.0
-},
-"Modifiability": {
-"weight": 0.22,
-"points": [
-"cyclomatic",
-"cohesion",
-"technologies",
-"configuration"
-],
-"evaluable_points": 4,
-"min": 0.0,
-"max": 0.0
-}
-},
-"maintainability_min": 15.0,
-"maintainability_max": 15.0,
-"complete": true
-},
-"files": {},
-"design_text": null
-},
-{
 "fn": "evaluator.scoring.evaluate_profile",
 "args": [
 {
 "app": "<app>",
-"date": "2026-11-23T22:43:40",
-"as_of": "2026-11-23",
+"date": "2026-12-23T18:37:52",
+"as_of": "2026-12-23",
 "ast": {
 "root": "<app>",
 "files": [
@@ -32309,7 +31820,7 @@ null
 "packages": [],
 "direct": 0,
 "unused_dev_incl": false,
-"as_of": "2026-11-23",
+"as_of": "2026-12-23",
 "npm": {
 "ok": false,
 "items": []
@@ -32317,7 +31828,7 @@ null
 "vulnerabilities": {
 "ok": false,
 "source": "OSV",
-"as_of": "2026-11-23"
+"as_of": "2026-12-23"
 }
 },
 "contract": {
@@ -33304,31 +32815,39 @@ null
 },
 "C2": {
 "ok": false,
-"desc": "Tests exist and pass",
+"desc": "Tests exist",
 "value": "0 cases in 0 files",
 "source": "auto",
 "suggested": null
 },
 "C3": {
 "ok": false,
-"desc": "Line coverage ≥ 70%",
+"desc": "Line coverage ≥ 80%",
 "value": null,
 "source": "auto",
 "suggested": null
 },
 "C4": {
 "ok": false,
-"desc": "Branch coverage ≥ 50%",
+"desc": "Branch coverage ≥ 80%",
 "value": null,
+"source": "auto",
+"suggested": null
+},
+"C5": {
+"ok": false,
+"desc": "Tests pass",
+"value": "no tests",
 "source": "auto",
 "suggested": null
 }
 },
 "evidence": [],
 "weaknesses": [
-"C2: Tests exist and pass → 0 cases in 0 files",
-"C3: Line coverage ≥ 70% → None",
-"C4: Branch coverage ≥ 50% → None"
+"C2: Tests exist → 0 cases in 0 files",
+"C3: Line coverage ≥ 80% → None",
+"C4: Branch coverage ≥ 80% → None",
+"C5: Tests pass → no tests"
 ],
 "declared_in_readme": false,
 "declarative_gap": null,
@@ -33425,7 +32944,7 @@ null
 ],
 "evaluable_points": 2,
 "min": 0.0,
-"max": 25.0
+"max": 21.5
 },
 "Modularity": {
 "weight": 0.24,
@@ -33439,8 +32958,8 @@ null
 "contracts"
 ],
 "evaluable_points": 5,
-"min": 30.0,
-"max": 70.0
+"min": 33.7,
+"max": 72.9
 },
 "Modifiability": {
 "weight": 0.22,
@@ -33451,12 +32970,12 @@ null
 "configuration"
 ],
 "evaluable_points": 3,
-"min": 66.7,
-"max": 83.3
+"min": 67.3,
+"max": 84.8
 }
 },
-"maintainability_min": 21.9,
-"maintainability_max": 41.1,
+"maintainability_min": 22.9,
+"maintainability_max": 41.3,
 "complete": false,
 "not_evaluable": [
 "technologies",
@@ -33760,8 +33279,8 @@ null
 "args": [
 {
 "app": "<app>",
-"date": "2026-11-23T22:43:40",
-"as_of": "2026-11-23",
+"date": "2026-12-23T18:37:52",
+"as_of": "2026-12-23",
 "ast": {
 "root": "<app>",
 "files": [
@@ -34833,7 +34352,7 @@ null
 "packages": [],
 "direct": 0,
 "unused_dev_incl": false,
-"as_of": "2026-11-23",
+"as_of": "2026-12-23",
 "npm": {
 "ok": false,
 "items": []
@@ -34841,7 +34360,7 @@ null
 "vulnerabilities": {
 "ok": false,
 "source": "OSV",
-"as_of": "2026-11-23"
+"as_of": "2026-12-23"
 }
 },
 "contract": {
@@ -35294,8 +34813,8 @@ null
 "args": [
 {
 "app": "<app>",
-"date": "2026-11-23T22:43:40",
-"as_of": "2026-11-23",
+"date": "2026-12-23T18:37:52",
+"as_of": "2026-12-23",
 "ast": {
 "root": "<app>",
 "files": [
@@ -36367,7 +35886,7 @@ null
 "packages": [],
 "direct": 0,
 "unused_dev_incl": false,
-"as_of": "2026-11-23",
+"as_of": "2026-12-23",
 "npm": {
 "ok": false,
 "items": []
@@ -36375,7 +35894,7 @@ null
 "vulnerabilities": {
 "ok": false,
 "source": "OSV",
-"as_of": "2026-11-23"
+"as_of": "2026-12-23"
 }
 },
 "contract": {
@@ -37365,31 +36884,39 @@ null
 },
 "C2": {
 "ok": false,
-"desc": "Tests exist and pass",
+"desc": "Tests exist",
 "value": "0 cases in 0 files",
 "source": "auto",
 "suggested": null
 },
 "C3": {
 "ok": false,
-"desc": "Line coverage ≥ 70%",
+"desc": "Line coverage ≥ 80%",
 "value": null,
 "source": "auto",
 "suggested": null
 },
 "C4": {
 "ok": false,
-"desc": "Branch coverage ≥ 50%",
+"desc": "Branch coverage ≥ 80%",
 "value": null,
+"source": "auto",
+"suggested": null
+},
+"C5": {
+"ok": false,
+"desc": "Tests pass",
+"value": "no tests",
 "source": "auto",
 "suggested": null
 }
 },
 "evidence": [],
 "weaknesses": [
-"C2: Tests exist and pass → 0 cases in 0 files",
-"C3: Line coverage ≥ 70% → None",
-"C4: Branch coverage ≥ 50% → None"
+"C2: Tests exist → 0 cases in 0 files",
+"C3: Line coverage ≥ 80% → None",
+"C4: Branch coverage ≥ 80% → None",
+"C5: Tests pass → no tests"
 ],
 "declared_in_readme": false,
 "declarative_gap": null,
@@ -37486,7 +37013,7 @@ null
 ],
 "evaluable_points": 2,
 "min": 0.0,
-"max": 25.0
+"max": 21.5
 },
 "Modularity": {
 "weight": 0.24,
@@ -37500,8 +37027,8 @@ null
 "contracts"
 ],
 "evaluable_points": 5,
-"min": 40.0,
-"max": 70.0
+"min": 45.0,
+"max": 72.9
 },
 "Modifiability": {
 "weight": 0.22,
@@ -37512,12 +37039,12 @@ null
 "configuration"
 ],
 "evaluable_points": 3,
-"min": 83.3,
-"max": 83.3
+"min": 84.8,
+"max": 84.8
 }
 },
-"maintainability_min": 27.9,
-"maintainability_max": 41.1,
+"maintainability_min": 29.5,
+"maintainability_max": 41.3,
 "complete": false,
 "not_evaluable": [
 "technologies",
@@ -38498,31 +38025,39 @@ null
 },
 "C2": {
 "ok": false,
-"desc": "Tests exist and pass",
+"desc": "Tests exist",
 "value": "0 cases in 0 files",
 "source": "auto",
 "suggested": null
 },
 "C3": {
 "ok": false,
-"desc": "Line coverage ≥ 70%",
+"desc": "Line coverage ≥ 80%",
 "value": null,
 "source": "auto",
 "suggested": null
 },
 "C4": {
 "ok": false,
-"desc": "Branch coverage ≥ 50%",
+"desc": "Branch coverage ≥ 80%",
 "value": null,
+"source": "auto",
+"suggested": null
+},
+"C5": {
+"ok": false,
+"desc": "Tests pass",
+"value": "no tests",
 "source": "auto",
 "suggested": null
 }
 },
 "evidence": [],
 "weaknesses": [
-"C2: Tests exist and pass → 0 cases in 0 files",
-"C3: Line coverage ≥ 70% → None",
-"C4: Branch coverage ≥ 50% → None"
+"C2: Tests exist → 0 cases in 0 files",
+"C3: Line coverage ≥ 80% → None",
+"C4: Branch coverage ≥ 80% → None",
+"C5: Tests pass → no tests"
 ],
 "declared_in_readme": false,
 "declarative_gap": null,
@@ -38609,9 +38144,21 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 19.8,
-"at_stake_min": 19.8,
-"at_stake_max": 19.8
+"impact": 17.9,
+"at_stake_min": 17.9,
+"at_stake_max": 17.9
+},
+{
+"id": "tests",
+"name": "Test coverage and design",
+"light": "🔴",
+"level": "Fails",
+"level_min": "Fails",
+"level_max": "Fails",
+"pending": [],
+"impact": 16.1,
+"at_stake_min": 16.1,
+"at_stake_max": 16.1
 },
 {
 "id": "data_model",
@@ -38624,21 +38171,9 @@ null
 "C2",
 "C5"
 ],
-"impact": 16.8,
-"at_stake_min": 8.4,
-"at_stake_max": 16.8
-},
-{
-"id": "tests",
-"name": "Test coverage and design",
-"light": "🔴",
-"level": "Fails",
-"level_min": "Fails",
-"level_max": "Fails",
-"pending": [],
-"impact": 15.0,
-"at_stake_min": 15.0,
-"at_stake_max": 15.0
+"impact": 15.4,
+"at_stake_min": 7.7,
+"at_stake_max": 15.4
 },
 {
 "id": "observability",
@@ -38648,9 +38183,9 @@ null
 "level_min": "Fails",
 "level_max": "Fails",
 "pending": [],
-"impact": 12.0,
-"at_stake_min": 12.0,
-"at_stake_max": 12.0
+"impact": 13.7,
+"at_stake_min": 13.7,
+"at_stake_max": 13.7
 },
 {
 "id": "layers",
@@ -38662,9 +38197,9 @@ null
 "pending": [
 "C2"
 ],
-"impact": 4.8,
+"impact": 4.2,
 "at_stake_min": 0.0,
-"at_stake_max": 4.8
+"at_stake_max": 4.2
 },
 {
 "id": "configuration",
@@ -38674,9 +38209,9 @@ null
 "level_min": "Partial",
 "level_max": "Partial",
 "pending": [],
-"impact": 7.3,
-"at_stake_min": 3.7,
-"at_stake_max": 3.7
+"impact": 6.7,
+"at_stake_min": 3.3,
+"at_stake_max": 3.3
 },
 {
 "id": "cohesion",
@@ -38686,7 +38221,7 @@ null
 "level_min": "Meets",
 "level_max": "Meets",
 "pending": [],
-"impact": 12.1,
+"impact": 13.1,
 "at_stake_min": 0.0,
 "at_stake_max": 0.0
 },
@@ -38698,7 +38233,7 @@ null
 "level_min": "Meets",
 "level_max": "Meets",
 "pending": [],
-"impact": 12.1,
+"impact": 13.0,
 "at_stake_min": 0.0,
 "at_stake_max": 0.0
 }
@@ -39733,344 +39268,6 @@ null
 "2 direct dependencies (versions from: range lower bound; as of None): 0 deprecated, 1 with an outdated major, 0 high/critical vulnerabilities. Dependency age: 0 libyears over 0 production dependencies (mean None; informational).",
 null
 ],
-"files": {},
-"design_text": null
-},
-{
-"fn": "evaluator.scoring.profile",
-"args": [
-[
-{
-"id": "layers",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"score_min": 1.0,
-"score_max": 1.0
-},
-{
-"id": "cyclomatic",
-"subcharacteristics": [
-"Modularity",
-"Modifiability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "cohesion",
-"subcharacteristics": [
-"Modularity",
-"Modifiability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "hierarchies",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "technologies",
-"subcharacteristics": [
-"Analyzability",
-"Modifiability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "coupling",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "data_model",
-"subcharacteristics": [
-"Modularity",
-"Analyzability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "contracts",
-"subcharacteristics": [
-"Modularity",
-"Testability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "observability",
-"subcharacteristics": [
-"Analyzability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "tests",
-"subcharacteristics": [
-"Testability"
-],
-"complete": true,
-"score_min": 1.0,
-"score_max": 1.0
-},
-{
-"id": "configuration",
-"subcharacteristics": [
-"Modifiability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-}
-]
-],
-"kwargs": {},
-"result": {
-"subcharacteristics": {
-"Testability": {
-"weight": 0.3,
-"points": [
-"contracts",
-"tests"
-],
-"evaluable_points": 2,
-"min": 50.0,
-"max": 50.0
-},
-"Analyzability": {
-"weight": 0.24,
-"points": [
-"technologies",
-"data_model",
-"observability"
-],
-"evaluable_points": 3,
-"min": 0.0,
-"max": 0.0
-},
-"Modularity": {
-"weight": 0.24,
-"points": [
-"layers",
-"cyclomatic",
-"cohesion",
-"hierarchies",
-"coupling",
-"data_model",
-"contracts"
-],
-"evaluable_points": 7,
-"min": 14.3,
-"max": 14.3
-},
-"Modifiability": {
-"weight": 0.22,
-"points": [
-"cyclomatic",
-"cohesion",
-"technologies",
-"configuration"
-],
-"evaluable_points": 4,
-"min": 0.0,
-"max": 0.0
-}
-},
-"maintainability_min": 18.4,
-"maintainability_max": 18.4,
-"complete": true
-},
-"files": {},
-"design_text": null
-},
-{
-"fn": "evaluator.scoring.profile",
-"args": [
-[
-{
-"id": "layers",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "cyclomatic",
-"subcharacteristics": [
-"Modularity",
-"Modifiability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "cohesion",
-"subcharacteristics": [
-"Modularity",
-"Modifiability"
-],
-"complete": false,
-"score_min": 0.0,
-"score_max": 1.0
-},
-{
-"id": "hierarchies",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "technologies",
-"subcharacteristics": [
-"Analyzability",
-"Modifiability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "coupling",
-"subcharacteristics": [
-"Modularity"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "data_model",
-"subcharacteristics": [
-"Modularity",
-"Analyzability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "contracts",
-"subcharacteristics": [
-"Modularity",
-"Testability"
-],
-"complete": true,
-"score_min": 1.0,
-"score_max": 1.0
-},
-{
-"id": "observability",
-"subcharacteristics": [
-"Analyzability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "tests",
-"subcharacteristics": [
-"Testability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-},
-{
-"id": "configuration",
-"subcharacteristics": [
-"Modifiability"
-],
-"complete": true,
-"score_min": 0.0,
-"score_max": 0.0
-}
-]
-],
-"kwargs": {},
-"result": {
-"subcharacteristics": {
-"Testability": {
-"weight": 0.3,
-"points": [
-"contracts",
-"tests"
-],
-"evaluable_points": 2,
-"min": 50.0,
-"max": 50.0
-},
-"Analyzability": {
-"weight": 0.24,
-"points": [
-"technologies",
-"data_model",
-"observability"
-],
-"evaluable_points": 3,
-"min": 0.0,
-"max": 0.0
-},
-"Modularity": {
-"weight": 0.24,
-"points": [
-"layers",
-"cyclomatic",
-"cohesion",
-"hierarchies",
-"coupling",
-"data_model",
-"contracts"
-],
-"evaluable_points": 7,
-"min": 14.3,
-"max": 28.6
-},
-"Modifiability": {
-"weight": 0.22,
-"points": [
-"cyclomatic",
-"cohesion",
-"technologies",
-"configuration"
-],
-"evaluable_points": 4,
-"min": 0.0,
-"max": 25.0
-}
-},
-"maintainability_min": 18.4,
-"maintainability_max": 27.4,
-"complete": false
-},
 "files": {},
 "design_text": null
 }

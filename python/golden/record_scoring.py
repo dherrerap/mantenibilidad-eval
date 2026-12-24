@@ -32,9 +32,12 @@ TARGETS = {scoring: ["evaluate_points", "evaluate_profile", "profile", "risk_sum
 ORIGINAL_EVALUATORS = dict(EVALUATORS)
 
 
+FILE_POINT_WEIGHTS = copy.deepcopy(ev.RUBRIC.get("point_weights") or {})
+
+
 def rubric_patched():
-    """A test that sets point weights patches the rubric in memory; the JavaScript replay reads rubric.json, so it is not a golden case."""
-    return any(not k.startswith("_") for k in (ev.RUBRIC.get("point_weights") or {}))
+    """A test that changes the point weights patches the rubric in memory; the JavaScript replay reads rubric.json, so it is not a golden case."""
+    return (ev.RUBRIC.get("point_weights") or {}) != FILE_POINT_WEIGHTS
 
 
 def opts_json(x):

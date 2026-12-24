@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { dumps, fixed, get, loadJson, num, or, sorted, splitlines, str, truthy } from "./lib/py.mjs";
 import { ascmmComparisonMd } from "./evaluator/ascmm.mjs";
+import { escalationNote } from "./evaluator/dashboard.mjs";
 import { HERE, MODEL_WARNING, modelMissing, nowIso } from "./evaluator/common.mjs";
 import { fmtRng } from "./evaluator/outputs.mjs";
 import { sensitivity, sensitivityMd } from "./evaluator/sensitivity.mjs";
@@ -351,7 +352,7 @@ export function writeReport(res) {
   L.push("", "A range (a–b) indicates pending criteria: the real value lies between both ends until the manual review is completed.", "");
   L.push(...sensitivityMd(sensitivity(runs.map(([, pf, pts]) => [pf.meta, pts]))));
   L.push("## Risk dashboard", "",
-    "Semaphore per subcharacteristic (weighted score, worst case of the range; cut-offs in `rubric.json`). A high-severity finding forces red (↑). " +
+    "Semaphore per subcharacteristic (weighted score, worst case of the range; cut-offs in `rubric.json`). " + escalationNote(false) + " " +
     "▨ = not evaluable for lack of evidence. Each application folder has `risk_dashboard.html` / `.md` with the full points × subcharacteristics heat map and the module hotspots.", "",
     "| Application | " + subs.join(" | ") + " |", "|---|" + "---|".repeat(subs.length));
   for (const [, pf] of runs) {

@@ -12,6 +12,17 @@ LEVEL_STATE = {"Meets": "green", "Partial": "yellow", "Fails": "red"}
 LIGHT = {"green": "🟢", "yellow": "🟡", "red": "🔴", "undecided": "⚪", "not_evaluable": "▨", "not_applicable": "⊘", "unrelated": "·"}
 
 
+def escalation_on():
+    """Whether a point with severity Critical forces red (`risk_dashboard.escalation`; off since the expert consultation, on when absent)."""
+    return RUBRIC["risk_dashboard"].get("escalation", True) is True
+
+
+def escalation_note(md):
+    if not escalation_on():
+        return "Escalation is off: the semaphore follows the score alone."
+    return "A high-severity finding forces red (marked ↑)." if md else "A high-severity finding forces red (↑)."
+
+
 def semaphore_state(score):
     """Table 29, semaphore per subcharacteristic: cut-offs from rubric.json (risk_dashboard.semaphore)."""
     T = RUBRIC["risk_dashboard"]["semaphore"]
@@ -60,14 +71,14 @@ def risk_dashboard(points, prof, m):
                 state, esc = "not_applicable", False  # nothing to evaluate: not "Meets"
             else:
                 state = LEVEL_STATE.get(p["level"], "undecided")
-                esc = p["severity"] == "Critical" and state != "red"  # a Critical finding forces red
+                esc = escalation_on() and p["severity"] == "Critical" and state != "red"  # a Critical finding forces red, when escalation is on
                 state = "red" if esc else state
             cells.append({"point": p["id"], "subcharacteristic": s, "state": state, "escalated": esc})
     semaphore = {}
     for s, v in prof["subcharacteristics"].items():
         high = [p["id"] for p in points if s in p["subcharacteristics"] and p["severity"] == "Critical"]
         state = "not_evaluable" if v["min"] is None else semaphore_state(v["min"])  # worst case of the range
-        esc = bool(high) and state not in ("red", "not_evaluable")
+        esc = escalation_on() and bool(high) and state not in ("red", "not_evaluable")
         semaphore[s] = {"min": v["min"], "max": v["max"], "state": "red" if esc else state, "escalated": esc, "high_severity_points": high,
                         "range_crosses_cutoff": v["min"] is not None and semaphore_state(v["min"]) != semaphore_state(v["max"])}
     return {"semaphore": semaphore, "heatmap": cells,
@@ -86,8 +97,7 @@ def dashboard_markdown(d, points):
     T = d["thresholds"]
     L = ["## Risk dashboard", "",
          f"🟢 ≥ {T['green_min']:g} · 🟡 ≥ {T['yellow_min']:g} · 🔴 below (weighted subcharacteristic score, worst case of the range). "
-         "Heat map: 🟢 Meets · 🟡 Partial · 🔴 Fails · ⚪ undecided · ▨ not evaluable · · not related. "
-         "A high-severity finding forces red (marked ↑).", "",
+         "Heat map: 🟢 Meets · 🟡 Partial · 🔴 Fails · ⚪ undecided · ▨ not evaluable · · not related. " + escalation_note(True), "",
          "### Semaphore per subcharacteristic", "", "| Subcharacteristic | Score | | Note |", "|---|---|---|---|"]
     for s, v in d["semaphore"].items():
         note = ("forced red by high severity: " + ", ".join(v["high_severity_points"])) if v["escalated"] else ("not evaluable" if v["state"] == "not_evaluable" else ("range crosses a cut-off" if v["range_crosses_cutoff"] else ""))
@@ -143,7 +153,7 @@ def dashboard_html(d, points, title):
     T = d["thresholds"]
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f"<title>{esc(title)}</title><style>{HTML_STYLE}</style></head><body><h1>{esc(title)}</h1>"
-            f"<p>Semaphore: green ≥ {T['green_min']:g}, yellow ≥ {T['yellow_min']:g}, red below (worst case of the score range). A high-severity finding forces red (↑).</p>"
+            f"<p>Semaphore: green ≥ {T['green_min']:g}, yellow ≥ {T['yellow_min']:g}, red below (worst case of the score range). {escalation_note(False)}</p>"
             f'<div class="cards">{cards}</div><table><tr><th>Decision point</th>{head}</tr>{rows}</table>'
             + (f"<h2>Not evaluable</h2><ul>{ne}</ul>" if ne else "") + (f"<h2>Findings from missing artifacts</h2><ul>{af}</ul>" if af else "")
             + (f"<h2>Module hotspots</h2>{hs}" if hs else "") + "</body></html>\n")
