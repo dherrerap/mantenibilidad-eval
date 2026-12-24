@@ -1,6 +1,6 @@
 // Decision points Configuration, Observability, Tests, Hierarchies and Contracts. Port of evaluator/points/{configuration,
 // observability,tests,hierarchies,contracts}.py.
-import { F, fixed, get, or, pyRound, search, sorted, str, truthy } from "../../lib/py.mjs";
+import { F, fixed, get, gfmt, or, pyRound, search, sorted, str, truthy } from "../../lib/py.mjs";
 import { RUBRIC, appFs, fstr } from "../common.mjs";
 import { C, applyManual } from "../criteria.mjs";
 import { decideCount, usable } from "../helpers.mjs";
@@ -88,7 +88,7 @@ export function evalTests(m, manual, opts) {
   const T = RUBRIC.thresholds.tests, a = m.ast;
   const bad = a.switchesMissingDefault.length + a.fallthrough.length + a.labeledJumps.length;
   const ts = m.tests_static, tr = m.tests_run, exist = ts.test_cases > 0;
-  const c2 = !exist ? false : !truthy(tr.executed) || !truthy(get(tr, "ran_any")) ? null : tr.all_passed;
+  const c5 = !exist ? false : !truthy(tr.executed) || !truthy(get(tr, "ran_any")) ? null : tr.all_passed;  // C2 only asks that tests exist (veto); passing is C5
   let lines = null, branches = null, noBranches = false;
   if (truthy(tr.executed) && truthy(get(tr, "lines_total"))) {
     lines = (100.0 * tr.lines_cov) / tr.lines_total;
@@ -99,11 +99,12 @@ export function evalTests(m, manual, opts) {
   const src = (v) => (v !== null || !exist ? "auto" : "pending (--run-tests)");
   const crit = {
     C1: C(bad === 0, "0 CWE-478/484/1075 violations", { switch_without_default: a.switchesMissingDefault.length, fallthrough: a.fallthrough.length, labeled_jumps: a.labeledJumps.length }),
-    C2: C(c2, "Tests exist and pass", `${ts.test_cases} cases in ${ts.test_files.length} files`, c2 !== null ? "auto" : "pending (--run-tests)"),
-    C3: C(covOk(lines, T.lines_min), "Line coverage ≥ 70%", lines === null ? null : F(pyRound(lines, 1)), src(lines)),
-    C4: C(covOk(branches, T.branches_min), "Branch coverage ≥ 50%", branches === null ? null : F(pyRound(branches, 1)), src(branches)),
+    C2: C(exist, "Tests exist", `${ts.test_cases} cases in ${ts.test_files.length} files`),
+    C3: C(covOk(lines, T.lines_min), `Line coverage ≥ ${gfmt(T.lines_min)}%`, lines === null ? null : F(pyRound(lines, 1)), src(lines)),
+    C4: C(covOk(branches, T.branches_min), `Branch coverage ≥ ${gfmt(T.branches_min)}%`, branches === null ? null : F(pyRound(branches, 1)), src(branches)),
+    C5: C(c5, "Tests pass", exist ? `${ts.test_cases} cases in ${ts.test_files.length} files` : "no tests", c5 !== null ? "auto" : "pending (--run-tests)"),
   };
-  if (noBranches && exist) delete crit.C4;  // not applicable: the level is decided by C1–C3
+  if (noBranches && exist) delete crit.C4;  // not applicable: the level is decided by C1–C3 and C5
   applyManual("tests", crit, manual);
   const ev = [...a.switchesMissingDefault.slice(0, 3).map((x) => `switch without default ${x.file}:${x.line}`), ...ts.test_files.slice(0, 3)];
   const met = { cases: ts.test_cases, line_coverage: lines === null ? null : F(lines), branch_coverage: branches === null ? null : F(branches) };
