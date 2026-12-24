@@ -1340,16 +1340,29 @@ class TestDashboard(unittest.TestCase):
 
     def test_semaphore_cutoffs_and_escalation(self):
         pts = [point("p1", ["Testability"], "Meets", "Negligible"), point("p2", ["Modularity"], "Fails", "Critical")]
-        subs = {"Testability": {"min": 80.0, "max": 80.0}, "Analyzability": {"min": 50.0, "max": 50.0}, "Modularity": {"min": 90.0, "max": 90.0}, "Modifiability": {"min": 10.0, "max": 10.0}}
-        d = self.build(pts, subs)["semaphore"]
+        subs = {"Testability": {"min": 95.0, "max": 95.0}, "Analyzability": {"min": 50.0, "max": 50.0}, "Modularity": {"min": 92.0, "max": 92.0}, "Modifiability": {"min": 10.0, "max": 10.0}}
+        with mock.patch.dict(ev.RUBRIC["risk_dashboard"], {"escalation": True}):
+            d = self.build(pts, subs)["semaphore"]
         self.assertEqual((d["Testability"]["state"], d["Analyzability"]["state"], d["Modifiability"]["state"]), ("green", "yellow", "red"))
         self.assertEqual(d["Modularity"]["state"], "red"); self.assertTrue(d["Modularity"]["escalated"])  # good average, forced red by a high finding
+
+    def test_without_escalation_the_semaphore_follows_the_score(self):
+        self.assertIs(ev.RUBRIC["risk_dashboard"]["escalation"], False)  # off since the expert consultation (PIA02, 4.3.4)
+        self.assertEqual(ev.RUBRIC["risk_dashboard"]["semaphore"]["green_min"], 90.0)
+        pts = [point("p1", ["Modularity"], "Meets", "Negligible"), point("p2", ["Modularity"], "Fails", "Critical")]
+        subs = {"Testability": {"min": 87.5, "max": 87.5}, "Analyzability": {"min": 50.0, "max": 50.0}, "Modularity": {"min": 92.0, "max": 92.0}, "Modifiability": {"min": 10.0, "max": 10.0}}
+        d = self.build(pts, subs)
+        self.assertEqual((d["semaphore"]["Testability"]["state"], d["semaphore"]["Modularity"]["state"]), ("yellow", "green"))  # one Partial in four is no longer green
+        self.assertFalse(d["semaphore"]["Modularity"]["escalated"])
+        cell = next(c for c in d["heatmap"] if c["point"] == "p2" and c["subcharacteristic"] == "Modularity")
+        self.assertEqual((cell["state"], cell["escalated"]), ("red", False))  # the Fails point is still red in the heat map
 
     def test_heatmap_unrelated_not_evaluable_and_escalated_cells(self):
         pts = [point("p1", ["Testability"], "Meets", "Negligible"), point("p2", ["Modularity", "Modifiability"], None, "Not evaluable", evaluable=False),
                point("p3", ["Modularity"], "Partial", "Critical")]
         subs = {s: {"min": 50.0, "max": 50.0} for s in ("Testability", "Analyzability", "Modularity", "Modifiability")}
-        cells = {(c["point"], c["subcharacteristic"]): c for c in self.build(pts, subs)["heatmap"]}
+        with mock.patch.dict(ev.RUBRIC["risk_dashboard"], {"escalation": True}):
+            cells = {(c["point"], c["subcharacteristic"]): c for c in self.build(pts, subs)["heatmap"]}
         self.assertEqual(cells[("p1", "Testability")]["state"], "green")
         self.assertEqual(cells[("p1", "Modularity")]["state"], "unrelated")  # not related in Table 24
         self.assertEqual(cells[("p2", "Modularity")]["state"], "not_evaluable")  # distinct from Meets
@@ -1519,7 +1532,7 @@ class TestIso5055ScoredCriteria(unittest.TestCase):
 class TestBackingTraceability(unittest.TestCase):
     """Every threshold and weight must declare its source: it is what the thesis cites."""
 
-    VALID = {"normative_exact", "normative_alternate", "normative_zero_count", "function_only", "tool_parameter", "own_calibration"}
+    VALID = {"normative_exact", "normative_alternate", "normative_zero_count", "function_only", "tool_parameter", "own_calibration", "expert_consultation"}
 
     def test_every_threshold_declares_a_backing(self):
         missing = [f"thresholds.{p}.{k}" for p, vals in ev.RUBRIC["thresholds"].items() for k in vals
@@ -2158,7 +2171,8 @@ class TestNotApplicable(unittest.TestCase):
 
     def test_the_risk_impacts_still_add_up_to_100(self):
         m, pts = self.pts()
-        r = {x["id"]: x["impact"] for x in ev.risk_summary(pts)}
+        with mock.patch.dict(ev.RUBRIC, {"point_weights": {}}):  # the implicit shares, without the experts' point weights
+            r = {x["id"]: x["impact"] for x in ev.risk_summary(pts)}
         self.assertAlmostEqual(sum(r.values()), 100, delta=0.5)  # each impact is rounded to one decimal
         self.assertEqual((r["layers"], r["coupling"], r["contracts"]), (4.0, 4.0, 19.0))  # a sixth of Modularity, not a seventh
 
@@ -2242,7 +2256,12 @@ class TestPointWeights(unittest.TestCase):
 
 
 class TestWeightSensitivity(unittest.TestCase):
-    """The overall score and the ranking of the runs under other weights (the panel's Kendall W is not significant)."""
+    """The overall score and the ranking of the runs under other weights (the panel's Kendall W is not significant).
+    The expected scores are worked out without the experts' point weights, so the rubric's are set aside here."""
+
+    def setUp(self):
+        p = mock.patch.dict(ev.RUBRIC, {"point_weights": {}})
+        p.start(); self.addCleanup(p.stop)
 
     @staticmethod
     def pts(good, pending=()):
